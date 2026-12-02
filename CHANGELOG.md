@@ -6,6 +6,17 @@ Formato de cada parche: **Agregado** · **Corregido** · **Problemas y causa** �
 
 ---
 
+## Parche 076 — Aviso claro cuando la base de datos no responde · 2026-12-02
+
+**Problema:** un usuario vio «No se pudo completar esta operación. Revisa la conexión…» al abrir la app. La causa era que el proyecto de Supabase (plan gratuito) estaba **pausado por inactividad**: su dirección dejó de existir en internet (`getaddrinfo failed`), así que ninguna consulta funcionaba.
+
+**Corregido**
+- Si el error es de conexión (sin red o proyecto pausado), la app dice que no hay conexión con la base y que quien administra debe reanudar el proyecto en Supabase (**Resume project**), en vez del mensaje genérico.
+
+**Hay que hacer:** entrar a supabase.com, abrir el proyecto y pulsar **Resume project** (los datos se conservan). Para que no se repita: usar el sistema con frecuencia, programar una consulta periódica o pasar a un plan de pago.
+
+---
+
 ## Parche 075 — Un solo administrador y el rol «invitado» con acceso de 24 horas · 2026-10-22
 
 **Cambia**

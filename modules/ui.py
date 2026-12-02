@@ -253,6 +253,15 @@ def current_actor() -> str:
     return user.get("name") or user.get("username") or "Sistema"
 
 
+_UNREACHABLE = ("getaddrinfo", "name or service not known", "nodename nor servname", "connecterror", "connection refused", "timed out", "temporary failure in name resolution")
+
+
+def database_unreachable(exc: BaseException) -> bool:
+    """¿El error significa que la base de datos no responde (sin red, o el proyecto de Supabase pausado o borrado)?"""
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(marker in text for marker in _UNREACHABLE)
+
+
 def db_error(exc: Exception, fallback: str) -> None:
     """Muestra un error de base de datos con su causa real cuando se puede explicar.
 

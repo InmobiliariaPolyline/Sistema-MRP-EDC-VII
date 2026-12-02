@@ -36,6 +36,8 @@ Toda mejora debe caber en eso: más claridad, más datos útiles, mejores docume
 | General | 5 | **Revisar en celular y en modo oscuro** los formularios nuevos (orden, pedido, ficha del pedido) | Se diseñaron y probaron en escritorio. |
 | Todos | 6 | **Prueba de punta a punta con datos reales** en la app desplegada: pedido a dos proveedores, recepción parcial, despacho con vale y reporte | Es la mejor red de seguridad antes de entregar. |
 
+7. **Evitar que Supabase pause el proyecto** (plan gratuito: se pausa tras una semana sin uso y la app muestra «No hay conexión con la base de datos»). Opciones: usar el sistema a diario, un aviso programado que consulte la base cada pocos días, o pasar al plan de pago. Si ya se pausó: supabase.com › el proyecto › «Resume project».
+
 **C. Entrega**
 - Capacitación corta con el Manual de Usuario (ya trae maquetas y buscador) y una hoja con las tareas diarias: crear pedido, recibir material, despachar a obra, revisar stock mínimo, descargar un reporte.
 - Dejar escrito quién renueva las credenciales y cómo se actualiza la app (README, «Puesta en marcha»).
