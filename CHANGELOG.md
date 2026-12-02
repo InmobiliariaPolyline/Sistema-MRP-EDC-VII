@@ -6,9 +6,13 @@ Formato de cada parche: **Agregado** · **Corregido** · **Problemas y causa** �
 
 ---
 
-## Parche 076 — Aviso claro cuando la base de datos no responde · 2026-12-02
+## Parche 076 — Avisos sobre la pausa de Supabase por inactividad · 2026-12-02
 
 **Problema:** un usuario vio «No se pudo completar esta operación. Revisa la conexión…» al abrir la app. La causa era que el proyecto de Supabase (plan gratuito) estaba **pausado por inactividad**: su dirección dejó de existir en internet (`getaddrinfo failed`), así que ninguna consulta funcionaba.
+
+**Agregado**
+- **Aviso de inactividad en el Dashboard** (solo para el administrador): desde que pasan 4 días sin actividad registrada, antes de que el plan gratuito de Supabase pause el proyecto (7 días), dice «Hace N días que no se registra actividad…» y explica que, si aparece «No hay conexión con la base de datos», no es un error del sistema sino la pausa, con el paso para reanudarla.
+- En la pantalla **Sistema**, un bloque fijo «Si aparece "No hay conexión…"» con la última actividad registrada y cómo reanudar el proyecto.
 
 **Corregido**
 - Si el error es de conexión (sin red o proyecto pausado), la app dice que no hay conexión con la base y que quien administra debe reanudar el proyecto en Supabase (**Resume project**), en vez del mensaje genérico.

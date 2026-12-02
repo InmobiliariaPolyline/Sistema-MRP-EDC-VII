@@ -11,7 +11,7 @@ import streamlit as st
 from db import repository as repo
 from modules import obras, ordenes, ui
 from utils.timeago import time_ago
-from utils import access, clock
+from utils import access, activity, clock
 
 MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
@@ -57,6 +57,7 @@ def render(user: dict) -> None:
     )
     ui.guide_button("Dashboard")
     if access.is_admin(user):
+        _render_pause_notice()
         _render_quick_actions()
 
     monthly = _monthly_spend(orders)
@@ -85,6 +86,16 @@ def render(user: dict) -> None:
         _render_status_donut(totals)
 
     _render_sites_map()
+
+
+def _render_pause_notice() -> None:
+    """Para el administrador: avisa cuando hace varios días que nadie usa el sistema (Supabase gratuito se pausa a la semana)."""
+    try:
+        notice = activity.pause_notice(activity.idle_days(activity.last_activity(repo.list_audit(limit=1))))
+    except Exception:       # el aviso nunca debe romper el Dashboard
+        return
+    if notice:
+        st.warning(notice, icon=":material/cloud_off:")
 
 
 def _render_quick_actions() -> None:

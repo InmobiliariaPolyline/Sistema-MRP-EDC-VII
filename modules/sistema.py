@@ -19,7 +19,7 @@ from db import repository as repo
 from db.client import using_service_key
 from db.repository import USING_LOCAL
 from modules import ui
-from utils import clock
+from utils import activity, clock
 
 CHANGELOG = Path(__file__).resolve().parent.parent / "CHANGELOG.md"
 FLOW = [
@@ -127,6 +127,18 @@ def render() -> None:
         st.caption("El detalle completo está en el archivo CHANGELOG.md del proyecto.")
     else:
         st.caption("El registro de cambios no está disponible en este entorno.")
+
+    st.markdown('<div class="mrp-eyebrow">Conexión</div><div class="mrp-panel-title">Si aparece «No hay conexión con la base de datos»</div>', unsafe_allow_html=True)
+    try:
+        last = activity.last_activity(repo.list_audit(limit=1))
+    except Exception:
+        last = None
+    days = activity.idle_days(last)
+    st.caption("Última actividad registrada: " + (f"{clock.local(last.isoformat())} (hace {days} día(s))." if last else "sin registros todavía."))
+    ui.tip(
+        "No es un error del sistema: el plan gratuito de Supabase pausa el proyecto tras 7 días sin uso. Quien administra la base debe entrar a supabase.com, "
+        "abrir el proyecto y pulsar «Resume project»; tarda unos minutos y no se pierde ningún dato. Usar el sistema con frecuencia evita la pausa."
+    )
 
     st.markdown('<div class="mrp-eyebrow">Soporte</div><div class="mrp-panel-title">Información técnica</div>', unsafe_allow_html=True)
     st.caption("Si necesitas ayuda, copia este resumen y envíalo junto con la descripción del problema (no incluye contraseñas ni claves).")
