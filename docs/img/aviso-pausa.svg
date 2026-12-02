@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="Supabase gratuito se pausa tras 7 días sin uso: cómo reanudarlo">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="330" rx="24" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <circle cx="66" cy="62" r="26" fill="#f59e0b"/>
+    <path d="M66 46v20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="66" cy="77" r="3.6" fill="#fff"/>
+    <text x="108" y="58" font-size="28" font-weight="800" fill="#92400e">Aviso: el plan gratuito de Supabase se pausa solo</text>
+    <text x="108" y="88" font-size="18" fill="#78350f">Si nadie usa el sistema durante 7 días, la base se pausa y la app muestra «No hay conexión con la base de datos».</text>
+
+    <rect x="60" y="130" width="1080" height="16" rx="8" fill="url(#bar)"/>
+    <g font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">
+      <circle cx="60" cy="138" r="11" fill="#fff" stroke="#10b981" stroke-width="4"/>
+      <text x="60" y="176">Día 0</text>
+      <text x="60" y="198" font-weight="500" font-size="14" fill="#4b5563">última actividad</text>
+
+      <circle cx="420" cy="138" r="11" fill="#fff" stroke="#f59e0b" stroke-width="4"/>
+      <text x="420" y="176">Día 4</text>
+      <text x="420" y="198" font-weight="500" font-size="14" fill="#4b5563">el Dashboard avisa</text>
+
+      <circle cx="1140" cy="138" r="11" fill="#fff" stroke="#ef4444" stroke-width="4"/>
+      <text x="1110" y="176">Día 7</text>
+      <text x="1096" y="198" font-weight="500" font-size="14" fill="#4b5563">Supabase pausa el proyecto</text>
+    </g>
+
+    <rect x="60" y="226" width="1080" height="76" rx="16" fill="#ffffff" stroke="#fcd34d" stroke-width="2"/>
+    <text x="86" y="258" font-size="20" font-weight="800" fill="#92400e">Cómo reanudarlo</text>
+    <text x="86" y="285" font-size="17" fill="#374151">supabase.com  ›  abrir el proyecto  ›  pulsar «Resume project»  ›  esperar unos minutos y pulsar «Reintentar» en la app. Los datos se conservan.</text>
+  </g>
+</svg>

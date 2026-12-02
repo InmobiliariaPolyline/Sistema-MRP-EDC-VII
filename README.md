@@ -10,6 +10,7 @@
   <a href="https://github.com/InmobiliariaPolyline/Sistema-MRP-EDC-VII/actions/workflows/tests.yml"><img alt="Pruebas" src="https://github.com/InmobiliariaPolyline/Sistema-MRP-EDC-VII/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Pruebas automáticas" src="https://img.shields.io/badge/pruebas-306-brightgreen">
   <img alt="Idioma" src="https://img.shields.io/badge/idioma-espa%C3%B1ol-7c3aed">
+  <a href="#%EF%B8%8F-si-la-app-dice-no-hay-conexi%C3%B3n-con-la-base-de-datos"><img alt="Aviso Supabase" src="https://img.shields.io/badge/%E2%9A%A0_Supabase_gratis-se_pausa_a_los_7_d%C3%ADas_sin_uso-f59e0b"></a>
 </p>
 
 <p align="center">
@@ -26,6 +27,7 @@
   <a href="#-documentos-pdf">📄 PDF</a> ·
   <a href="#-arquitectura">🏢 Arquitectura</a> ·
   <a href="#-puesta-en-marcha">🚀 Puesta en marcha</a> ·
+  <a href="#-si-la-app-dice-no-hay-conexión-con-la-base-de-datos">🛟 Solución de problemas</a> ·
   <a href="MEJORAS.md">🗺️ Hoja de ruta</a> ·
   <a href="CHANGELOG.md">📜 Cambios</a>
 </p>
@@ -39,6 +41,9 @@
 | 📞 | **1 · Contactar con el proveedor** | Guarda sus datos, su catálogo y sus precios; abre **llamada, WhatsApp, Gmail u Outlook** con el mensaje ya escrito (pedir catálogo, cotizar, enviar la orden). |
 | 📥 | **2 · Importar material al almacén** | Orden de compra → **recepción** parcial o total → **entrada al inventario**. También importa listas de precios desde Excel o CSV. |
 | 📤 | **3 · Exportar material a las obras** | **Despacho** del almacén a la obra con su **vale de salida en PDF**, controlando el presupuesto de la obra. |
+
+> [!WARNING]
+> **El plan gratuito de Supabase pausa el proyecto tras 7 días sin uso.** Si la app muestra «No hay conexión con la base de datos», **no es un error del código**: entra a supabase.com, abre el proyecto y pulsa **Resume project** (los datos se conservan). Más abajo, en [Si la app dice «No hay conexión con la base de datos»](#-si-la-app-dice-no-hay-conexión-con-la-base-de-datos).
 
 > **Versión vigente:** la ves al pie del menú lateral («Sistema MRP · parche NNN», `core/version.py`).
 > **Qué falta y qué se puede mejorar:** [MEJORAS.md](MEJORAS.md) · **Historial de parches:** [CHANGELOG.md](CHANGELOG.md).
@@ -172,6 +177,20 @@ flowchart TB
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## 🛟 Si la app dice «No hay conexión con la base de datos»
+
+<p align="center">
+  <img src="docs/img/aviso-pausa.svg" alt="Supabase gratuito se pausa tras 7 días sin uso y cómo reanudarlo" width="100%">
+</p>
+
+| 🔎 Síntoma | 🧭 Causa más probable | ✅ Qué hacer |
+|---|---|---|
+| «No hay conexión con la base de datos» al abrir la app (en el detalle del error aparece `getaddrinfo failed`). | El proyecto gratuito de Supabase se **pausó por inactividad** (7 días sin uso). | supabase.com › el proyecto › **Resume project**; esperar unos minutos y pulsar «Reintentar». |
+| El Dashboard dice «Hace N días que no se registra actividad…». | Van 4 o más días sin uso: la pausa está cerca. | Usar el sistema o entrar al panel de Supabase para evitar la pausa. |
+| El mensaje genérico «No se pudo completar esta operación». | Un fallo distinto (red, clave o una tabla). | Abrir «Detalle del error para solicitar ayuda» y revisar la causa. |
+
+Cómo evitarlo: usar el sistema con frecuencia, programar una consulta periódica o pasar a un plan de pago (ver [MEJORAS.md](MEJORAS.md)).
 
 ## 🧪 Pruebas
 
